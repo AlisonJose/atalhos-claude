@@ -1,0 +1,8 @@
+{
+  "rev": 1,
+  "perfis": {
+    "A": { "nome": "Pessoal", "alias": "pessoal", "gh": "AlisonJose" },
+    "B": { "nome": "Igreja", "alias": "igreja", "gh": "midiantigarassu-max" },
+    "C": { "nome": "Art Ateliê", "alias": "artatelie", "gh": "artatelieoficial-del" }
+  }
+}
