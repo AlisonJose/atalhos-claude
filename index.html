@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<!--atalhos-claude-ui-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atalhos Claude</title>
+<style>
+:root{--bg:#f3f7f4;--ink:#0c1a14;--muted:#5a6b63;--card:#fff;--line:#dfe8e3;--em:#00a86b;--hero:#063d2a;--A:#00a86b;--B:#1a73e8;--C:#c2185b}
+@media (prefers-color-scheme:dark){:root{--bg:#06130e;--ink:#eaf7f0;--muted:#93b3a4;--card:#0d2219;--line:#1b3a2d}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+button{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:radial-gradient(120% 140% at 100% 0,#0b6b48 0,var(--hero) 55%,#031f15 100%);color:#fff;padding:20px 0 56px}
+.top h1{font-size:26px;font-weight:800}
+.top p{margin:6px 0 0;color:#bfe6d4;font-size:14px}
+.now{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.1)}
+.now .dt{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--k);font-weight:800;font-size:18px;flex:none}
+.now b{display:block;font-size:17px}.now span{display:block;font-size:13px;color:#bfe6d4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.ac{position:relative;text-align:left;padding:12px 10px;border-radius:16px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;transition:background .25s,border-color .25s,transform .15s}
+.ac:active{transform:scale(.97)}
+.ac .l{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px}
+.ac .d{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--k);font-size:12px;flex:none}
+.ac .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac small{display:block;margin-top:6px;padding-right:30px;font-size:12px;color:#bfe6d4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac[aria-current=true]{background:#fff;border-color:#fff;color:var(--hero)}
+.ac[aria-current=true] small{color:var(--muted)}
+.ac .ed{position:absolute;bottom:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:none;color:inherit;opacity:.7;cursor:pointer;display:grid;place-items:center}
+.ac .ed svg{width:16px;height:16px}
+.hint{margin:10px 2px 0;font-size:13px;color:#bfe6d4}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="top"><h1>Atalhos Claude</h1><p>Uma conta do Claude, três perfis de conectores.</p></div>
+  <div class="now" id="now"></div>
+  <div class="acc" id="acc" role="group" aria-label="Perfis"></div>
+  <p class="hint">Toque num perfil para trocar os conectores para ele.</p>
+</div></header>
+
+<style>
+main{margin-top:-36px}
+.main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.big{display:flex;flex-direction:column;gap:4px;padding:14px 12px;border-radius:18px;border:0;text-align:left;cursor:pointer;box-shadow:0 10px 28px rgba(0,40,25,.16);transition:transform .15s}
+.big:active{transform:scale(.97)}
+.big b{font-size:16px}.big span{font-size:12px;opacity:.85}
+.big.p{background:#3ee0a0;color:#03281b}
+.big.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.sec{margin:24px 2px 10px;font-size:14px;font-weight:700;color:var(--muted)}
+.grid{display:grid;gap:10px}
+.c{display:flex;align-items:center;gap:12px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;cursor:pointer;animation:up .35s both;transition:transform .15s}
+.c:active{transform:scale(.98)}
+body.r .c{animation:none}
+.ic{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;background:var(--k);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.tx{flex:1}.tx b{display:block;font-size:16px}.tx span{display:block;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.del{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:22px;cursor:pointer}
+.none{color:var(--muted);margin:4px 2px;font-size:14px}
+.up{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:14px;border-radius:16px;background:#ffe9c7;color:#2a1218;box-shadow:0 10px 28px rgba(0,40,25,.16);animation:up .3s both}
+.up[hidden]{display:none}.up div{flex:1}.up b{font-size:15px}.up p{margin:2px 0 0;font-size:13px}
+.up button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#2a1218;color:#fff;font-weight:800;cursor:pointer}
+.ver{margin:8px 2px 0;font-size:12px;color:var(--muted);text-align:center}
+.setup{margin-top:16px;padding:14px;border-radius:16px;background:var(--card);border:1px dashed var(--em)}
+.setup b{font-size:15px}.setup p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.setup .bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.setup .bt button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:700;cursor:pointer}
+.setup .bt button.m{background:var(--hero);color:#fff;border-color:var(--hero)}
+@media(max-width:360px){.main{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main><div class="wrap">
+  <div class="up" id="up" hidden><div><b id="ut">Nova versão</b><p id="un"></p></div><button id="ub">Atualizar</button></div>
+  <div class="main">
+    <button class="big p" id="oc"><b>Claude</b><span>Nova conversa</span></button>
+    <button class="big s" id="ok"><b>Conectores</b><span>Ligar e trocar</span></button>
+    <button class="big s" id="vf"><b>Verificar</b><span>Testar conexões</span></button>
+  </div>
+  <div class="setup" id="setup"><b>Primeira vez: instale o Composio</b><p>Um conector só no Claude, com várias contas Google por trás. Assim o Google não precisa ser desconectado na troca.</p><div class="bt"><button class="m" id="cp1">Adicionar Composio no Claude</button><button id="cp2">Painel do Composio</button><button id="cp3">Desligar Drive e Sheets nativos</button><button id="im">Importar perfis do Claude</button></div></div>
+  <h2 class="sec">Painéis do perfil ativo</h2><div class="grid" id="g2"></div>
+  <h2 class="sec">Meus links</h2><div class="grid" id="g3"></div>
+</div></main>
+
+<style>
+.add{margin:24px 0 0;padding:16px;border-radius:18px;background:linear-gradient(135deg,#ffd6e0,#ffe9c7);color:#2a1218}
+.add h2{font-size:18px;margin-bottom:10px}
+.add form{display:grid;gap:8px}
+.add input{min-height:46px;border:0;border-radius:10px;padding:0 12px;font:16px inherit;background:#fff;color:#2a1218}
+.add button{min-height:46px;border:0;border-radius:10px;background:#2a1218;color:#fff;font-weight:800;cursor:pointer}
+.guide{margin:16px 0 40px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 16px}
+.guide summary{min-height:52px;display:flex;align-items:center;font-weight:800;cursor:pointer;list-style:none}
+.guide summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--muted)}
+.guide[open] summary::after{content:"–"}
+.guide ol{margin:0 0 14px;padding-left:22px}.guide li{margin:6px 0}
+</style>
+<div class="wrap">
+  <section class="add"><h2>Adicionar link</h2>
+    <form id="f"><input id="ln" placeholder="Nome" aria-label="Nome do link" required><input id="lu" placeholder="https://..." aria-label="Endereço" inputmode="url" required><button type="submit">Adicionar</button></form>
+  </section>
+  <details class="guide"><summary>Como funciona</summary>
+    <ol>
+      <li>Primeira vez: toque em <b>Adicionar Composio no Claude</b>, entre na sua conta do Composio e desligue os conectores nativos do Drive e do Sheets.</li><li>No lápis de cada perfil, preencha o e-mail Google, o apelido no Composio, a conta Cloudflare e o usuário GitHub. O que ficar em branco não muda na troca.</li>
+      <li>Toque no perfil para onde quer ir. O app mostra só os passos necessários, na ordem.</li>
+      <li>Siga cada passo e marque como feito. Os botões abrem a tela certa.</li>
+      <li>Na conversa, cole a frase que o app copiou. O Claude passa a usar as contas daquele perfil.</li>
+      <li>Toque em <b>Concluir troca</b>. O perfil passa a ser o ativo e os painéis abrem nas contas dele.</li>
+    </ol>
+  </details>
+  <p class="ver"><span id="vv"></span> · <button id="vc" style="border:0;background:none;color:var(--em);font-weight:700;font-size:12px;cursor:pointer;min-height:36px">Buscar atualização</button></p>
+</div>
+
+<style>
+.sh{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sh.on{display:flex}
+.pn{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;padding:20px 16px 28px;animation:up .25s both}
+.pn h3{font-size:20px;margin-bottom:6px}
+.pn .sub{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.pn label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+.pn textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:14px monospace;background:var(--bg);color:var(--ink);resize:vertical}
+.pn input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:16px inherit;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;margin-top:18px}
+.row button{flex:1;min-height:50px;border-radius:12px;border:0;font-weight:800;cursor:pointer}
+.ok{background:var(--hero);color:#fff}.no{background:var(--bg);border:1px solid var(--line)!important}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.st{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.st .n{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px;cursor:pointer;background:var(--card)}
+.st.done .n{background:var(--em);border-color:var(--em);color:#fff;animation:pop .3s}
+.st.done .t{opacity:.6}
+.st .t b{display:block;font-size:15px}
+.st .t p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.st .bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.st .bt button{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700;cursor:pointer}
+.st .bt button.m{background:var(--hero);color:#fff;border-color:var(--hero)}
+.msg{position:fixed;left:16px;right:16px;bottom:20px;max-width:520px;margin:0 auto;background:#0c1a14;color:#fff;padding:14px 16px;border-radius:14px;display:none;z-index:10;animation:up .25s both;font-size:14px}
+.msg.on{display:block}
+</style>
+<div class="sh" id="se"><div class="pn" role="dialog" aria-modal="true" aria-labelledby="et">
+  <h3 id="et">Perfil A</h3><p class="sub">Contas que os conectores usam neste perfil.</p>
+  <label for="en">Nome do perfil</label><input id="en" placeholder="Ex.: Pessoal, Igreja">
+  <label for="eg">E-mail Google (para abrir os painéis)</label><input id="eg" type="email" inputmode="email" placeholder="seuemail@gmail.com">
+  <label for="ea">Apelido no Composio</label><input id="ea" placeholder="Ex.: igreja (vira igreja-drive e igreja-sheets)" autocapitalize="off">
+  <label for="ec">Conta Cloudflare (nome ou ID)</label><input id="ec" placeholder="Ex.: Igreja NTI">
+  <label for="eh">Usuário GitHub</label><input id="eh" placeholder="Ex.: meuusuario" autocapitalize="off">
+  <div class="row"><button class="no" data-close>Cancelar</button><button class="ok" id="es">Salvar</button></div>
+</div></div>
+<div class="sh" id="ss"><div class="pn" role="dialog" aria-modal="true" aria-labelledby="stt">
+  <h3 id="stt">Trocar para Perfil B</h3><p class="sub" id="sts"></p>
+  <ol class="steps" id="sl"></ol>
+  <div class="row"><button class="no" data-close>Agora não</button><button class="ok" id="sd">Concluir troca</button></div>
+</div></div>
+<div class="sh" id="si"><div class="pn" role="dialog" aria-modal="true" aria-labelledby="it">
+  <h3 id="it">Importar perfis do Claude</h3><p class="sub">O Claude lê suas contas do Composio e gera um código. Cole o código aqui.</p>
+  <div class="st"><span class="n">1</span><div class="t"><b>Peça o código</b><p>Copie o pedido e cole numa conversa.</p><div class="bt"><button class="m" id="iq">Copiar pedido</button><button id="io">Abrir conversa</button></div></div></div>
+  <label for="ix">2. Cole o código que o Claude respondeu</label><textarea id="ix" rows="5" placeholder="ATALHOS:{...}"></textarea>
+  <div class="row"><button class="no" data-close>Cancelar</button><button class="ok" id="ig">Importar</button></div>
+</div></div>
+<div class="msg" id="msg"></div>
+
+<script>
+{
+const app=typeof window.Android!=='undefined';
+const CON='https://claude.ai/customize/connectors';
+const VER='https://claude.ai/artifact/WYCiuMtc6Rrp55KxrP13rA';
+const S=[
+ {n:'Cloudflare',d:'Painel da conta',u:'https://dash.cloudflare.com/',k:'#f38020'},
+ {n:'GitHub',d:'Repositórios',u:'https://github.com/',k:'#24292f'},
+ {n:'Google Drive',d:'Arquivos e documentos',u:'https://drive.google.com/',k:'#1a73e8',g:1},
+ {n:'Google Sheets',d:'Planilhas',u:'https://docs.google.com/spreadsheets/',k:'#0f9d58',g:1},
+ {n:'Netlify',d:'Deploy dos sites',u:'https://app.netlify.com/',k:'#00a3a3'},
+ {n:'Apps Script',d:'Scripts das planilhas',u:'https://script.google.com/',k:'#3f6fd8',g:1},
+ {n:'YouTube Studio',d:'Lives dos cultos',u:'https://studio.youtube.com/',k:'#e62117',g:1},
+ {n:'AI Studio',d:'Chaves do Gemini',u:'https://aistudio.google.com/',k:'#7b5cff',g:1}
+];
+const IDS=['A','B','C'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ld=(k,v)=>{try{const x=localStorage.getItem(k);return x?JSON.parse(x):v}catch(e){return v}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let act=ld('pf-act','A');
+const DEF={A:{nome:'Pessoal',google:'',alias:'pessoal',cf:'',gh:'AlisonJose'},B:{nome:'Igreja',google:'',alias:'igreja',cf:'',gh:'midiantigarassu-max'},C:{nome:'Art Ateliê',google:'',alias:'artatelie',cf:'',gh:'artatelieoficial-del'}};
+let pf=ld('pf3',DEF);
+let my=ld('pf-my',[]);
+const $=id=>document.getElementById(id);
+const pen='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+const ini=n=>esc(n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase());
+let mT;
+function say(t){$('msg').textContent=t;$('msg').classList.add('on');clearTimeout(mT);mT=setTimeout(()=>$('msg').classList.remove('on'),3500)}
+function open(url){if(app){Android.open(url,'')}else{window.open(url,'_blank')}}
+function copy(t){if(app){Android.copy(t);return}try{navigator.clipboard.writeText(t).then(()=>say('Copiado'),()=>say(t))}catch(e){say(t)}}
+function gurl(u){const e=(pf[act].google||'').trim();return e?u+(u.includes('?')?'&':'?')+'authuser='+encodeURIComponent(e):u}
+const sumry=p=>[p.google||'Google —',p.cf?'CF: '+p.cf:'',p.gh?'GH: '+p.gh:''].filter(Boolean).join(' · ');
+function card(s,i,extra,attr){return `<div class="c" style="--k:${s.k||'#c2185b'};animation-delay:${i*35}ms" ${attr}><span class="ic">${ini(s.n)}</span><span class="tx"><b>${esc(s.n)}</b><span>${esc(s.d||s.u.replace(/^https?:\/\//,''))}</span></span>${extra}</div>`}
+function render(){
+  const a=pf[act];
+  $('now').innerHTML=`<span class="dt" style="--k:var(--${act})">${act}</span><span style="flex:1;min-width:0"><b>Ativo: ${esc(a.nome)}</b><span>${esc(sumry(a))}</span></span>`;
+  $('acc').innerHTML=IDS.map(id=>{const p=pf[id];return `<div class="ac" role="button" tabindex="0" data-a="${id}" aria-current="${id===act}" style="--k:var(--${id})"><span class="l"><span class="d">${id}</span><span class="nm">${esc(p.nome)}</span></span><small>${id===act?'Ativo':esc(p.google||'Configurar')}</small><button class="ed" data-e="${id}" aria-label="Editar ${esc(p.nome)}">${pen}</button></div>`}).join('');
+  $('g2').innerHTML=S.map((s,i)=>card(s,i,'',`data-o="${i}"`)).join('');
+  $('g3').innerHTML=my.length?my.map((l,i)=>card(l,i,`<button class="del" data-d="${i}" aria-label="Remover ${esc(l.n)}">×</button>`,`data-m="${i}"`)).join(''):'<p class="none">Nenhum link próprio ainda.</p>';
+}
+function shut(){let w=false;document.querySelectorAll('.sh.on').forEach(s=>{s.classList.remove('on');w=true});return w}
+window.closeSheet=shut;
+document.querySelectorAll('.sh').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))shut()}));
+let ed=null;
+function openEdit(id){ed=id;const p=pf[id];$('et').textContent='Perfil '+id;$('en').value=p.nome;$('eg').value=p.google;$('ea').value=p.alias||'';$('ec').value=p.cf;$('eh').value=p.gh;$('se').classList.add('on')}
+$('es').addEventListener('click',()=>{const p=pf[ed];p.nome=$('en').value.trim()||('Perfil '+ed);p.google=$('eg').value.trim();p.alias=$('ea').value.trim().toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-|-$/g,'');p.cf=$('ec').value.trim();p.gh=$('eh').value.trim().replace(/^@/,'');sv('pf3',pf);shut();render()});
+let to=null,steps=[];
+function buildSteps(){
+  const a=pf[act],b=pf[to],L=[];
+  const diff=(k)=>b[k]&&b[k].toLowerCase()!==(a[k]||'').toLowerCase();
+  const parts=[];
+  if(diff('alias'))parts.push(`use as contas do Composio com o apelido "${b.alias}" (${b.alias}-drive, ${b.alias}-sheets, ${b.alias}-gmail e ${b.alias}-github)`);
+  if(diff('cf'))parts.push(`use a conta Cloudflare "${b.cf}"`);
+  if(parts.length){
+    const f='Nesta conversa, '+parts.join(' e ')+'. Se eu não disser a conta, pergunte qual usar.';
+    L.push({t:'Cole esta frase no começo da conversa',p:f,b:[['Copiar frase','copy:'+f,1],['Abrir conversa','https://claude.ai/new']]});
+  }
+  if(diff('alias'))L.push({t:'Se faltar alguma conta '+b.alias,p:'Só na primeira vez: copie a frase de conexão, cole numa conversa e escolha '+(b.google||'o e-mail do perfil')+' quando o Google pedir.',b:[['Copiar frase de conexão',`copy:Usando o Composio, veja quais destas contas faltam e conecte só as que faltam, mantendo as que já existem: ${b.alias}-drive (Google Drive), ${b.alias}-sheets (Google Sheets), ${b.alias}-gmail (Gmail) e ${b.alias}-github (GitHub).`],['Abrir conversa','https://claude.ai/new']]});
+  if(diff('cf'))L.push({t:'Se a Cloudflare não achar a conta '+b.cf,p:'Seu login da Cloudflare precisa ser membro dessa conta. Se não for, desconecte e conecte a Cloudflare entrando com o login dela.',b:[['Abrir conectores',CON]]});
+  return L;
+}
+function openSwitch(id){
+  to=id;steps=buildSteps().map(s=>({...s,ok:false}));
+  $('stt').textContent='Trocar para '+pf[id].nome;
+  $('sts').textContent=steps.length?`${steps.length} passos, na ordem. Toque no número para marcar como feito.`:'Este perfil usa as mesmas contas do perfil ativo, ou ainda não foi configurado. Toque no lápis do perfil para preencher.';
+  drawSteps();$('ss').classList.add('on');
+}
+function drawSteps(){
+  $('sl').innerHTML=steps.map((s,i)=>`<li class="st${s.ok?' done':''}"><button class="n" data-k="${i}" aria-label="Marcar passo ${i+1}">${s.ok?'✓':i+1}</button><div class="t"><b>${esc(s.t)}</b><p>${esc(s.p)}</p><div class="bt">${s.b.map((x,j)=>`<button class="${x[2]?'m':''}" data-s="${i}" data-j="${j}">${esc(x[0])}</button>`).join('')}</div></div></li>`).join('');
+}
+$('sl').addEventListener('click',e=>{
+  const k=e.target.closest('[data-k]');if(k){const s=steps[+k.dataset.k];s.ok=!s.ok;drawSteps();return}
+  const b=e.target.closest('[data-s]');if(!b)return;const s=steps[+b.dataset.s],x=s.b[+b.dataset.j];
+  if(x[1].startsWith('copy:'))copy(x[1].slice(5));else open(x[1]);
+  s.ok=true;drawSteps();
+});
+$('sd').addEventListener('click',()=>{act=to;sv('pf-act',act);shut();render();say('Perfil ativo: '+pf[act].nome)});
+window.setAccFromApp=id=>{if(!IDS.includes(id))return;if(id===act){say(pf[id].nome+' já é o perfil ativo')}else openSwitch(id)};
+$('acc').addEventListener('click',e=>{const d=e.target.closest('.ed');if(d){e.stopPropagation();openEdit(d.dataset.e);return}const a=e.target.closest('.ac');if(!a)return;const id=a.dataset.a;if(id===act){say(pf[id].nome+' já é o perfil ativo')}else openSwitch(id)});
+$('oc').addEventListener('click',()=>open('https://claude.ai/new'));
+$('ok').addEventListener('click',()=>open(CON));
+$('vf').addEventListener('click',()=>open(VER));
+$('cp1').addEventListener('click',()=>open('https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Composio&connectorUrl=https%3A%2F%2Fconnect.composio.dev%2Fmcp'));
+$('cp2').addEventListener('click',()=>open('https://dashboard.composio.dev/'));
+$('cp3').addEventListener('click',()=>open(CON));
+const ASK='Liste minhas contas conectadas no Composio (Google Drive, Google Sheets, Gmail e GitHub) e gere o código de importação do app Atalhos Claude. Agrupe por apelido (a parte antes de -drive, -sheets, -gmail, -github), no máximo 3 perfis, nas chaves A, B e C. Responda só com uma linha neste formato: ATALHOS:{"A":{"nome":"...","google":"e-mail","alias":"apelido","cf":"","gh":"usuário GitHub"},"B":{...},"C":{...}}';
+$('im').addEventListener('click',()=>{$('ix').value='';$('si').classList.add('on')});
+$('iq').addEventListener('click',()=>copy(ASK));
+$('io').addEventListener('click',()=>open('https://claude.ai/new'));
+$('ig').addEventListener('click',()=>{
+  const t=$('ix').value,i=t.indexOf('{');
+  try{const j=JSON.parse(t.slice(i,t.lastIndexOf('}')+1));let n=0;
+    IDS.forEach(id=>{const x=j[id];if(x&&typeof x==='object'){const c=v=>String(v||'').trim().slice(0,120);pf[id]={nome:c(x.nome)||('Perfil '+id),google:c(x.google),alias:c(x.alias).toLowerCase().replace(/[^a-z0-9-]+/g,'-'),cf:c(x.cf),gh:c(x.gh).replace(/^@/,'')};n++}});
+    if(!n)throw 0;sv('pf3',pf);shut();render();say(n+' perfis importados')}
+  catch(e){say('Código inválido. Copie a linha inteira que começa com ATALHOS:')}
+});
+document.querySelector('main').addEventListener('click',e=>{
+  const d=e.target.closest('.del');if(d){my.splice(+d.dataset.d,1);sv('pf-my',my);render();return}
+  const o=e.target.closest('[data-o]');if(o){const s=S[+o.dataset.o];open(s.g?gurl(s.u):s.u);return}
+  const m=e.target.closest('[data-m]');if(m)open(my[+m.dataset.m].u);
+});
+$('f').addEventListener('submit',e=>{e.preventDefault();const n=$('ln').value.trim();let u=$('lu').value.trim();if(!n||!u)return;if(!/^https:\/\//i.test(u))u='https://'+u.replace(/^http:\/\//i,'');my.push({n,u});sv('pf-my',my);e.target.reset();render()});
+render();setTimeout(()=>document.body.classList.add('r'),900);
+const REPO='https://raw.githubusercontent.com/AlisonJose/atalhos-claude/main/';
+const APK='https://github.com/AlisonJose/atalhos-claude/raw/main/Atalhos-Claude.apk';
+const UI_VER='3.2';
+const myVer=app&&Android.versionCode?Android.versionCode():0;
+$('vv').textContent='Tela '+UI_VER+' · app '+(myVer||'web');
+function getJson(name,cb){
+  const u=REPO+name+'?t='+Date.now();
+  if(app&&Android.fetchText){const k='_cb'+Math.random().toString(36).slice(2,9);window[k]=t=>{delete window[k];let j=null;try{j=t?JSON.parse(t):null}catch(e){}cb(j)};Android.fetchText(u,k)}
+  else fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(cb,()=>cb(null));
+}
+function checkUpdates(manual){
+  getJson('version.json',v=>{
+    if(v&&+v.versionCode>myVer&&myVer){
+      $('ut').textContent='Nova versão '+String(v.versionName||v.versionCode);$('un').textContent=String(v.notas||'Toque para baixar e instalar.');$('up').hidden=false;
+    }else if(manual)say(v?'Você já tem a versão mais nova.':'Sem conexão com o GitHub agora.');
+  });
+  getJson('perfis.json',r=>{
+    const rev=+((r&&r.rev)||0),have=+ld('pf-rev',0);
+    if(!r||!r.perfis||rev<=have)return;
+    const c=v=>String(v==null?'':v).trim().slice(0,120);let n=0;
+    IDS.forEach(id=>{const x=r.perfis[id];if(!x||typeof x!=='object')return;const o=pf[id]||{};
+      pf[id]={nome:c(x.nome)||o.nome||('Perfil '+id),google:c(x.google)||o.google||'',alias:c(x.alias).toLowerCase().replace(/[^a-z0-9-]+/g,'-')||o.alias||'',cf:x.cf==null?(o.cf||''):c(x.cf),gh:c(x.gh).replace(/^@/,'')||o.gh||''};n++});
+    if(n){sv('pf3',pf);sv('pf-rev',rev);render();say('Perfis atualizados')}
+  });
+}
+$('ub').addEventListener('click',()=>{open(APK);say('Baixando… abra o arquivo para instalar.')});
+$('vc').addEventListener('click',()=>checkUpdates(true));
+setTimeout(()=>checkUpdates(false),600);
+const h=location.hash.replace('#','');if(IDS.includes(h))setTimeout(()=>window.setAccFromApp(h),100);
+}
+</script>
+</body>
+</html>
